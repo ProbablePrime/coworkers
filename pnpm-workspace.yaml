@@ -2,12 +2,24 @@ packages:
   - "."
   - "installer"
 
-onlyBuiltDependencies:
-  - esbuild
-  - msw
-  - sharp
-  - unrs-resolver
-  - workerd
+allowBuilds:
+  '@mongodb-js/zstd': false
+  core-js-pure: false
+  esbuild: true
+  msw: true
+  node-liblzma: false
+  unrs-resolver: true
+  workerd: true
 
 patchedDependencies:
   cf@1.0.0-beta.6: patches/cf@1.0.0-beta.6.patch
+
+permissions:
+  '@cloudflare/workers-oauth-provider':
+    skills: false
+  '@tanstack/devtools-vite':
+    skills: false
+  '@tanstack/react-start':
+    skills: false
+  '@tanstack/router-plugin':
+    skills: false
